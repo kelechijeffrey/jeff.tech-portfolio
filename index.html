@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JeffTech · Creative Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet" />
+
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+
+      body {
+        font-family: "Space Grotesk", sans-serif;
+        background: #000000;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .mono-font { font-family: "Space Mono", monospace; }
+
+      .bg-full {
+        position: fixed; top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background-image: url("images/bg.png");
+        background-size: cover; background-position: center;
+        background-repeat: no-repeat; z-index: 0;
+      }
+
+      .bg-overlay {
+        position: fixed; top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background: radial-gradient(circle at 70% 30%, rgba(26,26,36,0.5) 0%, rgba(0,0,0,0.88) 70%);
+        z-index: 1; pointer-events: none;
+      }
+
+      .orb {
+        position: fixed; border-radius: 50%;
+        filter: blur(120px); opacity: 0.2;
+        pointer-events: none;
+        animation: float 12s ease-in-out infinite alternate;
+        z-index: 1;
+      }
+      .orb-1 { width: 600px; height: 600px; top: -200px; right: -200px; background: radial-gradient(circle, #6c3ce0, #1a0a3a); animation-delay: 0s; }
+      .orb-2 { width: 500px; height: 500px; bottom: -150px; left: -150px; background: radial-gradient(circle, #2a6fd4, #0a1a3a); animation-delay: -4s; opacity: 0.15; }
+      .orb-3 { width: 400px; height: 400px; top: 40%; left: 40%; background: radial-gradient(circle, #8b5cf6, #1a0a3a); animation-delay: -8s; opacity: 0.1; }
+
+      @keyframes float {
+        0% { transform: translate(0,0) scale(1); }
+        33% { transform: translate(30px,-40px) scale(1.05); }
+        66% { transform: translate(-20px,20px) scale(0.95); }
+        100% { transform: translate(10px,-10px) scale(1.02); }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+      .reveal-delay-1 { transition-delay: 0.1s; }
+      .reveal-delay-2 { transition-delay: 0.2s; }
+      .reveal-delay-3 { transition-delay: 0.3s; }
+      .reveal-delay-4 { transition-delay: 0.4s; }
+
+      .cursor {
+        display: inline-block;
+        width: 3px; height: 1em;
+        background: #8b5cf6;
+        margin-left: 4px;
+        vertical-align: middle;
+        animation: blink 1s step-end infinite;
+      }
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+
+      .stat-num {
+        font-family: "Space Mono", monospace;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #f5f5f5;
+        display: block;
+      }
+
+      .content {
+        position: relative; z-index: 2;
+        max-width: 1200px; margin: 0 auto;
+        padding: 0 3rem;
+        min-height: 100vh;
+        padding-top: 64px;
+      }
+
+      section {
+        padding: 5rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+      }
+      section:last-of-type { border-bottom: none; }
+
+      .site-header {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 50;
+        background: rgba(0,0,0,0.88);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        transition: background 0.3s;
+      }
+
+      .header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 64px;
+      }
+
+      .logo {
+        text-decoration: none;
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        transition: opacity 0.2s;
+      }
+      .logo:hover { opacity: 0.7; }
+      .logo .w { color: #fff; }
+      .logo .g { color: #525252; }
+
+      .desktop-nav { display: flex; gap: 1.5rem; }
+
+      .nav-link {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #a3a3a3;
+        text-decoration: none;
+        position: relative;
+        transition: color 0.25s;
+      }
+      .nav-link::after {
+        content: ""; position: absolute;
+        bottom: -4px; left: 0; width: 0; height: 1.5px;
+        background: #8b5cf6; transition: width 0.3s;
+      }
+      .nav-link:hover { color: #fff; }
+      .nav-link:hover::after { width: 100%; }
+      .nav-link.active { color: #fff; }
+      .nav-link.active::after { width: 100%; }
+
+      .burger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 44px; height: 44px;
+        border: none; background: transparent;
+        cursor: pointer; gap: 5px; padding: 0;
+      }
+      .burger span {
+        display: block;
+        width: 22px; height: 1.5px;
+        background: #a3a3a3;
+        transition: all 0.3s ease;
+        transform-origin: center;
+      }
+      .burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); background: #fff; }
+      .burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      .burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); background: #fff; }
+
+      .mobile-nav {
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.4s ease, padding 0.3s ease;
+        border-top: 1px solid rgba(255,255,255,0.05);
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        z-index: 49;
+        background: rgba(0,0,0,0.97);
+        backdrop-filter: blur(16px);
+        padding: 0 1.25rem;
+      }
+      .mobile-nav.open { max-height: 300px; padding: 1rem 1.25rem; }
+      .mobile-nav a {
+        font-family: "Space Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #a3a3a3;
+        text-decoration: none;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        transition: color 0.2s;
+      }
+      .mobile-nav a:last-child { border-bottom: none; }
+      .mobile-nav a:hover { color: #fff; }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #a78bfa 0%, #6c3ce0 50%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .section-label {
+        font-family: "Space Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: #525252;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-label::before {
+        content: "";
+        display: inline-block;
+        width: 24px; height: 1px;
+        background: #8b5cf6;
+      }
+
+      .skill-pill {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        backdrop-filter: blur(4px);
+        transition: all 0.3s ease;
+        color: #d4d4d4;
+      }
+      .skill-pill:hover {
+        background: rgba(139,92,246,0.15);
+        border-color: rgba(139,92,246,0.4);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(139,92,246,0.15);
+        color: #fff;
+      }
+
+      .project-card {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.06);
+        backdrop-filter: blur(8px);
+        transition: all 0.35s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .project-card::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(139,92,246,0.5), transparent);
+        opacity: 0;
+        transition: opacity 0.35s;
+      }
+      .project-card:hover {
+        background: rgba(255,255,255,0.06);
+        border-color: rgba(139,92,246,0.25);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 40px rgba(139,92,246,0.05);
+      }
+      .project-card:hover::before { opacity: 1; }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+        padding-bottom: 2rem;
+      }
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 0; top: 6px;
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        background: #8b5cf6;
+        box-shadow: 0 0 12px rgba(139,92,246,0.6);
+      }
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        left: 3.5px; top: 16px;
+        width: 1px;
+        height: calc(100% - 16px);
+        background: rgba(255,255,255,0.06);
+      }
+      .timeline-item:last-child::after { display: none; }
+
+      .stat-card {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 0.3s;
+      }
+      .stat-card:hover {
+        background: rgba(139,92,246,0.06);
+        border-color: rgba(139,92,246,0.2);
+        transform: translateY(-3px);
+      }
+
+      .contact-input {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: #fff;
+        transition: all 0.3s;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        width: 100%; outline: none;
+        font-family: inherit;
+        font-size: 14px;
+      }
+      .contact-input:focus {
+        border-color: rgba(139,92,246,0.5);
+        background: rgba(255,255,255,0.06);
+        box-shadow: 0 0 0 3px rgba(139,92,246,0.08);
+      }
+      .contact-input::placeholder { color: rgba(255,255,255,0.2); }
+
+      .contact-btn {
+        background: linear-gradient(135deg, #6c3ce0, #8b5cf6);
+        transition: all 0.3s;
+        padding: 0.75rem 2rem;
+        border-radius: 0.75rem;
+        font-weight: 500;
+        color: #fff; border: none;
+        cursor: pointer; font-family: inherit;
+        font-size: 14px;
+        position: relative;
+        overflow: hidden;
+      }
+      .contact-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255,255,255,0.1);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .contact-btn:hover::after { opacity: 1; }
+      .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(139,92,246,0.35); }
+
+      .social-icon {
+        transition: all 0.3s;
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 44px; height: 44px; border-radius: 50%;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.06);
+        color: #a0a0a0; text-decoration: none;
+      }
+      .social-icon:hover {
+        background: rgba(139,92,246,0.15);
+        border-color: rgba(139,92,246,0.4);
+        color: #fff; transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(139,92,246,0.2);
+      }
+
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0.85rem 2rem;
+        border-radius: 9999px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-decoration: none;
+        transition: all 0.3s;
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+      }
+      .cta-primary { background: linear-gradient(135deg, #6c3ce0, #8b5cf6); color: #fff; }
+      .cta-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(139,92,246,0.35); }
+      .cta-outline { background: transparent; color: #a3a3a3; border: 1px solid rgba(255,255,255,0.1); }
+      .cta-outline:hover { border-color: rgba(139,92,246,0.4); color: #fff; transform: translateY(-2px); }
+
+      @keyframes pulse-dot {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(139,92,246,0.6); }
+        50% { box-shadow: 0 0 0 6px rgba(139,92,246,0); }
+      }
+      .pulse-dot {
+        display: inline-block;
+        width: 7px; height: 7px;
+        border-radius: 50%;
+        background: #8b5cf6;
+        animation: pulse-dot 2s ease-in-out infinite;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+
+      @media (max-width: 768px) {
+        .content { padding: 0 1.25rem; padding-top: 64px; }
+        .header-inner { padding: 0 1.25rem; }
+        .desktop-nav { display: none; }
+        .burger { display: flex; }
+        section { padding: 3rem 0; }
+        .orb-1 { width: 300px; height: 300px; top: -80px; right: -80px; }
+        .orb-2 { width: 250px; height: 250px; bottom: -60px; left: -60px; }
+        .orb-3 { display: none; }
+      }
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .content { padding: 0 2rem; padding-top: 64px; }
+        .header-inner { padding: 0 2rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal, .orb { animation: none; transition: none; }
+        .reveal { opacity: 1; transform: none; }
+      }
+      ::selection { background: rgba(139,92,246,0.25); color: #fff; }
+    </style>
+  </head>
+
+  <body>
+    <div class="bg-full"></div>
+    <div class="bg-overlay"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <header>
+      <div class="site-header">
+        <div class="header-inner">
+          <a href="#" class="logo">
+            <span class="w">JeFF</span><span class="g">teCH</span>
+          </a>
+          <nav class="desktop-nav" aria-label="Main navigation">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+          </nav>
+          <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#projects" class="mobile-link">Projects</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+      </nav>
+    </header>
+
+    <div class="content">
+
+      <!-- HOME -->
+      <section id="home" style="min-height: 90vh; display: flex; flex-direction: column; justify-content: center; padding-top: 4rem;">
+        <div class="reveal">
+          <div class="mono-font" style="font-size: 10px; letter-spacing: 0.2em; color: #525252; text-transform: uppercase; margin-bottom: 1.5rem;">
+            <span style="display: inline-flex; align-items: center; padding: 5px 14px; border: 1px solid #262626; border-radius: 9999px; gap: 6px;">
+              <span class="pulse-dot"></span> Available for work
+            </span>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1" style="line-height: 0.95; margin-bottom: 1rem;">
+          <h1 style="font-size: clamp(2.8rem, 11vw, 6.5rem); font-weight: 700; letter-spacing: -0.03em; color: #f5f5f5; text-transform: uppercase;">Creative</h1>
+          <h1 style="font-size: clamp(2.8rem, 11vw, 6.5rem); font-weight: 700; letter-spacing: -0.03em; color: #292929; text-transform: uppercase;">Developer</h1>
+        </div>
+
+        <div class="reveal reveal-delay-2" style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.75rem; flex-wrap: wrap;">
+          <div class="mono-font" style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #737373;">
+            <span class="gradient-text" style="font-weight: 700;">Jeffrey Kelechi</span>
+            <span style="color: #303030; margin: 0 8px;">/</span>
+            <span id="role-type"></span><span class="cursor"></span>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-3" style="max-width: 500px; margin-bottom: 2.5rem;">
+          <p style="font-size: 15px; color: #737373; line-height: 1.85; letter-spacing: 0.01em;">
+            I build fast, clean, and purposeful web experiences — from pixel-perfect frontends to robust backend systems. Based in Nigeria, working worldwide.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-4" style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="#projects" class="cta-btn cta-primary">View My Work <i class="fas fa-arrow-right" style="font-size: 11px;"></i></a>
+          <a href="#contact" class="cta-btn cta-outline">Let's Talk <i class="fas fa-comment" style="font-size: 11px;"></i></a>
+        </div>
+
+        <!-- stats -->
+        <div class="reveal reveal-delay-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-top: 4rem; max-width: 500px;">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-projects">0</span>
+            <span style="font-size: 11px; color: #525252; text-transform: uppercase; letter-spacing: 0.1em; font-family: 'Space Mono', monospace;">Projects</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-years">0</span>
+            <span style="font-size: 11px; color: #525252; text-transform: uppercase; letter-spacing: 0.1em; font-family: 'Space Mono', monospace;">Yrs Exp</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-clients">0</span>
+            <span style="font-size: 11px; color: #525252; text-transform: uppercase; letter-spacing: 0.1em; font-family: 'Space Mono', monospace;">Clients</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-tech">0</span>
+            <span style="font-size: 11px; color: #525252; text-transform: uppercase; letter-spacing: 0.1em; font-family: 'Space Mono', monospace;">Tech</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-label reveal">About Me</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 4rem; align-items: start;">
+          <div>
+            <h2 class="reveal" style="font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 700; color: #f5f5f5; margin-bottom: 1.5rem; line-height: 1.2;">
+              I turn ideas into<br><span class="gradient-text">living products</span>
+            </h2>
+            <p class="reveal reveal-delay-1" style="font-size: 14px; color: #737373; line-height: 1.9; margin-bottom: 1.25rem;">
+              I'm <strong style="color: #d4d4d4;">Jeffrey Kelechi</strong>, a full-stack web developer with a passion for building polished, performant digital products. I started coding out of pure curiosity — today I architect complete web applications used by real businesses and real people.
+            </p>
+            <p class="reveal reveal-delay-2" style="font-size: 14px; color: #737373; line-height: 1.9; margin-bottom: 1.25rem;">
+              My work lives at the intersection of clean engineering and strong visual design. Whether it's a Laravel API serving thousands of requests, a Vue.js dashboard visualizing live data, or a responsive marketing site — I treat every layer with the same care.
+            </p>
+            <p class="reveal reveal-delay-3" style="font-size: 14px; color: #737373; line-height: 1.9;">
+              When I'm not building, I'm studying new patterns, contributing to open source, and helping junior devs level up. I believe great software is a craft — and I'm always sharpening mine.
+            </p>
+          </div>
+          <div>
+            <div class="reveal reveal-delay-1">
+              <div style="font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #525252; font-family: 'Space Mono', monospace; margin-bottom: 1.5rem;">// Journey</div>
+              <div class="timeline-item">
+                <div style="font-size: 11px; color: #525252; font-family: 'Space Mono', monospace; margin-bottom: 4px;">2023</div>
+                <div style="font-size: 14px; font-weight: 600; color: #d4d4d4; margin-bottom: 4px;">Started with HTML & CSS</div>
+                <div style="font-size: 13px; color: #737373;">Built first static sites, learned the fundamentals of the web platform.</div>
+              </div>
+              <div class="timeline-item">
+                <div style="font-size: 11px; color: #525252; font-family: 'Space Mono', monospace; margin-bottom: 4px;">2024</div>
+                <div style="font-size: 14px; font-weight: 600; color: #d4d4d4; margin-bottom: 4px;">Dove into JavaScript & PHP</div>
+                <div style="font-size: 13px; color: #737373;">Started building dynamic pages, forms, and basic server-side logic.</div>
+              </div>
+              <div class="timeline-item">
+                <div style="font-size: 11px; color: #525252; font-family: 'Space Mono', monospace; margin-bottom: 4px;">2025–2026</div>
+                <div style="font-size: 14px; font-weight: 600; color: #d4d4d4; margin-bottom: 4px;">Laravel, React & Vue.js</div>
+                <div style="font-size: 13px; color: #737373;">Adopted modern frameworks. Built first production-grade apps and REST APIs.</div>
+              </div>
+              <div class="timeline-item">
+                <div style="font-size: 11px; color: #525252; font-family: 'Space Mono', monospace; margin-bottom: 4px;">2025–Now</div>
+                <div style="font-size: 14px; font-weight: 600; color: #d4d4d4; margin-bottom: 4px;">Full-Stack & Client Work</div>
+                <div style="font-size: 13px; color: #737373;">Delivering complete products — Academixsuite, Rebu Events, and more — for real clients.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <div class="section-label reveal">What I Work With</div>
+        <h2 class="reveal" style="font-size: clamp(1.25rem, 4vw, 1.75rem); font-weight: 700; color: #f5f5f5; margin-bottom: 2rem;">Tech Stack</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 2.5rem;">
+          <span class="skill-pill reveal" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-html5" style="color:#8b5cf6;"></i> HTML5</span>
+          <span class="skill-pill reveal reveal-delay-1" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-css3-alt" style="color:#8b5cf6;"></i> CSS / Tailwind</span>
+          <span class="skill-pill reveal reveal-delay-1" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-js" style="color:#8b5cf6;"></i> JavaScript</span>
+          <span class="skill-pill reveal reveal-delay-2" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-react" style="color:#8b5cf6;"></i> React</span>
+          <span class="skill-pill reveal reveal-delay-2" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-vuejs" style="color:#8b5cf6;"></i> Vue.js</span>
+          <span class="skill-pill reveal reveal-delay-3" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-php" style="color:#8b5cf6;"></i> PHP</span>
+          <span class="skill-pill reveal reveal-delay-3" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-laravel" style="color:#8b5cf6;"></i> Laravel</span>
+          <span class="skill-pill reveal reveal-delay-4" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fas fa-database" style="color:#8b5cf6;"></i> MySQL</span>
+          <span class="skill-pill reveal reveal-delay-4" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-python" style="color:#8b5cf6;"></i> Python</span>
+          <span class="skill-pill reveal" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-node-js" style="color:#8b5cf6;"></i> Node.js</span>
+          <span class="skill-pill reveal reveal-delay-1" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-docker" style="color:#8b5cf6;"></i> Docker</span>
+          <span class="skill-pill reveal reveal-delay-2" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fab fa-aws" style="color:#8b5cf6;"></i> AWS</span>
+          <span class="skill-pill reveal reveal-delay-3" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fas fa-code-branch" style="color:#8b5cf6;"></i> Git & GitHub</span>
+          <span class="skill-pill reveal reveal-delay-4" style="padding: 10px 20px; border-radius: 9999px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;"><i class="fas fa-server" style="color:#8b5cf6;"></i> REST APIs</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,220px),1fr)); gap: 1rem;">
+          <div class="reveal stat-card" style="text-align:left;">
+            <i class="fas fa-layer-group" style="color:#8b5cf6;font-size:1.25rem;margin-bottom:0.75rem;display:block;"></i>
+            <div style="font-size:14px;font-weight:600;color:#d4d4d4;margin-bottom:6px;">Full-Stack Development</div>
+            <div style="font-size:13px;color:#737373;line-height:1.7;">End-to-end apps — database schema to polished UI. I own the whole stack.</div>
+          </div>
+          <div class="reveal reveal-delay-1 stat-card" style="text-align:left;">
+            <i class="fas fa-mobile-alt" style="color:#8b5cf6;font-size:1.25rem;margin-bottom:0.75rem;display:block;"></i>
+            <div style="font-size:14px;font-weight:600;color:#d4d4d4;margin-bottom:6px;">Responsive Design</div>
+            <div style="font-size:13px;color:#737373;line-height:1.7;">Every project looks and works great on phones, tablets, and desktops.</div>
+          </div>
+          <div class="reveal reveal-delay-2 stat-card" style="text-align:left;">
+            <i class="fas fa-plug" style="color:#8b5cf6;font-size:1.25rem;margin-bottom:0.75rem;display:block;"></i>
+            <div style="font-size:14px;font-weight:600;color:#d4d4d4;margin-bottom:6px;">API Design & Integration</div>
+            <div style="font-size:13px;color:#737373;line-height:1.7;">Clean RESTful APIs with auth, rate-limiting, and full documentation.</div>
+          </div>
+          <div class="reveal reveal-delay-3 stat-card" style="text-align:left;">
+            <i class="fas fa-tachometer-alt" style="color:#8b5cf6;font-size:1.25rem;margin-bottom:0.75rem;display:block;"></i>
+            <div style="font-size:14px;font-weight:600;color:#d4d4d4;margin-bottom:6px;">Performance & Optimization</div>
+            <div style="font-size:13px;color:#737373;line-height:1.7;">Fast load times, efficient queries, and scalable architecture from day one.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="section-label reveal">What I've Built</div>
+        <h2 class="reveal" style="font-size: clamp(1.25rem, 4vw, 1.75rem); font-weight: 700; color: #f5f5f5; margin-bottom: 2rem;">Featured Projects</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.25rem;">
+
+          <div class="project-card reveal" style="border-radius: 1rem; padding: 1.75rem;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <div style="width:42px;height:42px;border-radius:10px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.2);display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-calendar-check" style="color:#8b5cf6;"></i>
+              </div>
+              <div>
+                <h3 style="font-size:1rem;font-weight:600;color:#f5f5f5;">Rebu Events</h3>
+                <span style="font-size:11px;color:#525252;font-family:'Space Mono',monospace;">React · Tailwind CSS</span>
+              </div>
+            </div>
+            <p style="font-size:13px;color:#737373;line-height:1.75;margin-bottom:1.25rem;">Event planning portfolio site — built with React and Tailwind CSS. Clean, fast, mobile-first with smooth animations and a modern booking-focused layout.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;">
+              <span style="font-size:10px;padding:3px 10px;border-radius:9999px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#a78bfa;font-family:'Space Mono',monospace;">React</span>
+              <span style="font-size:10px;padding:3px 10px;border-radius:9999px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#a78bfa;font-family:'Space Mono',monospace;">Tailwind</span>
+            </div>
+            <a href="https://rebu-events-g8lz.vercel.app/" style="font-size:12px;color:#737373;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#737373'"><i class="fas fa-external-link-alt"></i> View Live</a>
+          </div>
+
+          <div class="project-card reveal reveal-delay-1" style="border-radius: 1rem; padding: 1.75rem;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <div style="width:42px;height:42px;border-radius:10px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.2);display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-graduation-cap" style="color:#8b5cf6;"></i>
+              </div>
+              <div>
+                <h3 style="font-size:1rem;font-weight:600;color:#f5f5f5;">Academixsuite</h3>
+                <span style="font-size:11px;color:#525252;font-family:'Space Mono',monospace;">PHP · MySQL · Tailwind</span>
+              </div>
+            </div>
+            <p style="font-size:13px;color:#737373;line-height:1.75;margin-bottom:1.25rem;">Full school management system — student records, attendance, grading, and admin dashboards. Built with HTML, Tailwind CSS, JavaScript, PHP, and MySQL. Live on Vercel.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;">
+              <span style="font-size:10px;padding:3px 10px;border-radius:9999px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#a78bfa;font-family:'Space Mono',monospace;">PHP</span>
+              <span style="font-size:10px;padding:3px 10px;border-radius:9999px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#a78bfa;font-family:'Space Mono',monospace;">MySQL</span>
+              <span style="font-size:10px;padding:3px 10px;border-radius:9999px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#a78bfa;font-family:'Space Mono',monospace;">JS</span>
+            </div>
+            <a href="https://academixsuite.vercel.app/" target="_blank" style="font-size:12px;color:#737373;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#737373'"><i class="fas fa-external-link-alt"></i> View Live</a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-label reveal">Get In Touch</div>
+        <h2 class="reveal" style="font-size: clamp(1.25rem, 4vw, 1.75rem); font-weight: 700; color: #f5f5f5; margin-bottom: 2rem;">Let's Build Something</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 3rem;">
+          <div class="reveal">
+            <p style="font-size: 14px; color: #737373; line-height: 1.9; margin-bottom: 1.75rem;">
+              Have a project in mind or want to collaborate? I'm always open to interesting work — whether it's a startup MVP, a business web app, or a freelance gig. Let's talk.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+              <div style="display:flex;align-items:center;gap:12px;color:#d4d4d4;">
+                <div style="width:36px;height:36px;border-radius:8px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <i class="fas fa-envelope" style="color:#8b5cf6;font-size:13px;"></i>
+                </div>
+                <span style="font-size:13px;">kelechijeffrey0@gmail.com</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;color:#d4d4d4;">
+                <div style="width:36px;height:36px;border-radius:8px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <i class="fas fa-map-marker-alt" style="color:#8b5cf6;font-size:13px;"></i>
+                </div>
+                <span style="font-size:13px;">Nigeria · Remote Worldwide</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;color:#d4d4d4;">
+                <div style="width:36px;height:36px;border-radius:8px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <i class="fas fa-clock" style="color:#8b5cf6;font-size:13px;"></i>
+                </div>
+                <span style="font-size:13px;">Available 24/7 for urgent matters</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <a href="https://github.com/kelechijeffrey" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://www.linkedin.com/in/kelechi-ehirim-386322341/" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-icon" title="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-icon" title="Dev.to"><i class="fab fa-dev"></i></a>
+            </div>
+          </div>
+          <form class="reveal reveal-delay-1" style="display:flex;flex-direction:column;gap:14px;" onsubmit="return false;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;">
+              <input type="text" placeholder="Your Name" class="contact-input" />
+              <input type="email" placeholder="Your Email" class="contact-input" />
+            </div>
+            <input type="text" placeholder="Subject" class="contact-input" />
+            <textarea rows="4" placeholder="Tell me about your project..." class="contact-input" style="resize:none;"></textarea>
+            <button type="submit" class="contact-btn" style="align-self:flex-start;">
+              Send Message <i class="fas fa-arrow-right" style="margin-left:8px;"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+     
+      <footer style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.5rem;margin-top:1.5rem;border-top:1px solid rgba(255,255,255,0.05);padding-bottom:2rem;">
+        <div class="mono-font" style="font-size:10px;letter-spacing:0.18em;color:#525252;text-transform:uppercase;display:flex;align-items:center;gap:8px;">
+          <span style="color:#404040;">//</span>
+          <span style="color:#737373;">Scalable · Secure · Creative</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;font-size:12px;color:#525252;">
+          <a href="https://github.com/kelechijeffrey" style="color:#525252;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#d4d4d4'" onmouseout="this.style.color='#525252'">GitHub</a>
+          <span style="color:#2a2a2a;">|</span>
+          <a href="https://www.linkedin.com/in/kelechi-ehirim-386322341/" style="color:#525252;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#d4d4d4'" onmouseout="this.style.color='#525252'">LinkedIn</a>
+          <span style="color:#2a2a2a;">|</span>
+          <a href="#" style="color:#525252;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#d4d4d4'" onmouseout="this.style.color='#525252'">Twitter</a>
+        </div>
+        <div style="font-size:12px;color:#525252;">© 2026 JeffTech. All rights reserved.</div>
+      </footer>
+
+    </div>
+
+    <script>
+      const burger = document.getElementById('burger');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      burger.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('open');
+        burger.classList.toggle('open', isOpen);
+        burger.setAttribute('aria-expanded', isOpen);
+        if (isOpen) {
+          mobileNav.style.display = 'flex';
+          requestAnimationFrame(() => mobileNav.classList.add('open'));
+        } else {
+          mobileNav.classList.remove('open');
+        }
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          burger.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+            if (active) active.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      sections.forEach(s => navObserver.observe(s));
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      /* typing */
+      const roles = ['Full-Stack Developer', 'PHP & Laravel Expert', 'React Developer', 'UI/UX Enthusiast', 'API Architect'];
+      let rIdx = 0, cIdx = 0, deleting = false;
+      const roleEl = document.getElementById('role-type');
+      function typeRole() {
+        const current = roles[rIdx];
+        if (deleting) {
+          roleEl.textContent = current.slice(0, --cIdx);
+          if (cIdx === 0) { deleting = false; rIdx = (rIdx + 1) % roles.length; setTimeout(typeRole, 400); return; }
+        } else {
+          roleEl.textContent = current.slice(0, ++cIdx);
+          if (cIdx === current.length) { deleting = true; setTimeout(typeRole, 2000); return; }
+        }
+        setTimeout(typeRole, deleting ? 50 : 90);
+      }
+      typeRole();
+
+      /* counters — projects:7, years:4, clients:3, tech:14 */
+      function countUp(el, target, suffix = '+', duration = 1800) {
+        let start = 0;
+        const step = target / (duration / 16);
+        const tick = () => {
+          start = Math.min(start + step, target);
+          el.textContent = Math.floor(start) + suffix;
+          if (start < target) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            countUp(document.getElementById('stat-projects'), 7);
+            countUp(document.getElementById('stat-years'), 4);
+            countUp(document.getElementById('stat-clients'), 3);
+            countUp(document.getElementById('stat-tech'), 14);
+            statsObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+
+      const statsEl = document.getElementById('stat-projects');
+      if (statsEl) statsObserver.observe(statsEl.closest('section') || statsEl);
+    </script>
+  </body>
+</html>
